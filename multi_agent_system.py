@@ -99,147 +99,219 @@ def build_multi_agent_system():
 # 4. STREAMLIT APP UI
 # ==========================================
 def main():
-    st.set_page_config(page_title="LazyPlanner", page_icon="🌍", layout="wide", initial_sidebar_state="collapsed")
-    
-    # Custom CSS for a beautiful, dynamic aesthetic
+    st.set_page_config(page_title="LazyPlanner", page_icon="✈️", layout="wide", initial_sidebar_state="collapsed")
+
     st.markdown("""
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
-            
-            /* Background Gradient */
+            @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@700;800&display=swap');
+
             .stApp {
-                background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-                color: #f8fafc;
-                font-family: 'Outfit', sans-serif;
+                background: linear-gradient(160deg, #020c18 0%, #041a2e 55%, #010d1a 100%);
+                color: #e0f2fe;
+                font-family: 'Plus Jakarta Sans', sans-serif;
             }
-            
-            /* Custom Headers */
-            .title-text {
-                font-family: 'Playfair Display', serif;
-                background: linear-gradient(to right, #a855f7, #ec4899, #f59e0b);
+
+            /* ── Hero ── */
+            .hero-wrap {
+                text-align: center;
+                padding: 52px 0 36px;
+            }
+            .hero-badge {
+                display: inline-block;
+                background: rgba(6,182,212,0.10);
+                border: 1px solid rgba(6,182,212,0.32);
+                color: #22d3ee;
+                padding: 6px 18px;
+                border-radius: 999px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: 22px;
+            }
+            .hero-title {
+                font-family: 'Sora', sans-serif;
+                font-size: 4.2rem;
+                font-weight: 800;
+                color: #e0f2fe;
+                line-height: 1.1;
+                margin-bottom: 14px;
+            }
+            .hero-title span {
+                background: linear-gradient(90deg, #06b6d4, #34d399);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .hero-sub {
+                font-size: 1.15rem;
+                color: #4a7fa0;
+                font-weight: 300;
+                margin-bottom: 0;
+            }
+
+            /* ── Agent pipeline cards ── */
+            .agent-card {
+                background: rgba(6,182,212,0.05);
+                border: 1px solid rgba(6,182,212,0.14);
+                border-radius: 14px;
+                padding: 22px 16px;
+                text-align: center;
+                position: relative;
+                height: 100%;
+            }
+            .agent-num {
+                position: absolute;
+                top: -11px; left: -11px;
+                width: 24px; height: 24px;
+                border-radius: 50%;
+                background: #06b6d4;
+                color: #020c18;
+                font-size: 0.7rem;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .agent-icon  { font-size: 2rem; margin-bottom: 10px; }
+            .agent-name  { font-weight: 700; font-size: 0.85rem; color: #22d3ee; margin-bottom: 6px; letter-spacing: .3px; }
+            .agent-desc  { font-size: 0.77rem; color: #2d6080; line-height: 1.45; }
+            .pipe-arrow  { color: #0e4f6e; font-size: 1.4rem; display:flex; align-items:center; justify-content:center; height:100%; }
+
+            /* ── Form ── */
+            div[data-testid="stForm"] {
+                background: rgba(255,255,255,0.02) !important;
+                border: 1px solid rgba(6,182,212,0.16) !important;
+                border-radius: 20px !important;
+                padding: 40px !important;
+                box-shadow: 0 0 80px rgba(6,182,212,0.04) !important;
+            }
+            .stTextInput>div>div>input {
+                background-color: rgba(0,0,0,0.35) !important;
+                color: #e0f2fe !important;
+                border: 1px solid rgba(6,182,212,0.16) !important;
+                border-radius: 10px !important;
+                padding: 12px 16px !important;
+                font-size: 0.97rem !important;
+                font-family: 'Plus Jakarta Sans', sans-serif !important;
+                transition: border-color .25s, box-shadow .25s;
+            }
+            .stTextInput>div>div>input:focus {
+                border-color: #06b6d4 !important;
+                box-shadow: 0 0 0 3px rgba(6,182,212,0.14) !important;
+                background-color: rgba(0,0,0,0.5) !important;
+            }
+            .stTextInput>div>div>input::placeholder { color: #0e3d55 !important; }
+            label {
+                color: #38bdf8 !important;
+                font-weight: 600 !important;
+                font-size: 0.78rem !important;
+                text-transform: uppercase;
+                letter-spacing: .6px;
+                font-family: 'Plus Jakarta Sans', sans-serif !important;
+            }
+
+            /* ── Submit button ── */
+            div[data-testid="stFormSubmitButton"] > button {
+                background: linear-gradient(90deg, #06b6d4 0%, #34d399 100%) !important;
+                color: #020c18 !important;
+                font-weight: 800 !important;
+                font-size: 0.95rem !important;
+                border: none !important;
+                border-radius: 12px !important;
+                padding: 14px 30px !important;
+                width: 100% !important;
+                margin-top: 12px !important;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                transition: transform .25s, box-shadow .25s !important;
+                box-shadow: 0 4px 22px rgba(6,182,212,0.28) !important;
+            }
+            div[data-testid="stFormSubmitButton"] > button:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 32px rgba(6,182,212,0.48) !important;
+            }
+
+            /* ── Result heading ── */
+            .result-title {
+                font-family: 'Sora', sans-serif;
+                font-size: 1.9rem;
+                font-weight: 800;
+                background: linear-gradient(90deg, #06b6d4, #34d399);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 text-align: center;
-                font-size: 5rem !important;
-                font-weight: 800;
-                margin-bottom: 0px !important;
-                padding-bottom: 0px !important;
-                animation: fadeInDown 1s ease-out;
+                margin: 32px 0 24px;
             }
-            
-            /* Tagline */
-            p.tagline {
-                text-align: center;
-                font-size: 1.4rem;
-                font-weight: 300;
-                color: #cbd5e1;
-                margin-top: -10px;
-                margin-bottom: 40px;
-                animation: fadeInUp 1s ease-out 0.2s both;
-            }
-            
-            /* Form Container */
-            div[data-testid="stForm"] {
-                background: rgba(255, 255, 255, 0.03) !important;
-                backdrop-filter: blur(15px) !important;
-                -webkit-backdrop-filter: blur(15px) !important;
-                border: 1px solid rgba(255, 255, 255, 0.1) !important;
-                border-radius: 20px !important;
-                padding: 40px !important;
-                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
-                animation: fadeInUp 1s ease-out 0.4s both;
-            }
-            
-            /* Text Inputs */
-            .stTextInput>div>div>input {
-                background-color: rgba(0, 0, 0, 0.2) !important;
-                color: white !important;
-                border: 1px solid rgba(255, 255, 255, 0.1) !important;
-                border-radius: 10px !important;
-                padding: 12px 15px !important;
-                font-size: 1rem !important;
-                transition: all 0.3s ease;
-            }
-            .stTextInput>div>div>input:focus {
-                border-color: #a855f7 !important;
-                box-shadow: 0 0 12px rgba(168, 85, 247, 0.4) !important;
-                background-color: rgba(0, 0, 0, 0.4) !important;
-            }
-            
-            /* Labels */
-            label {
-                color: #e2e8f0 !important;
-                font-weight: 400 !important;
-                font-size: 1.05rem !important;
-                font-family: 'Outfit', sans-serif !important;
-            }
-            
-            /* Submit Button Wrapper */
-            div[data-testid="stFormSubmitButton"] > button {
-                background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 100%) !important;
-                color: white !important;
-                font-weight: 600 !important;
-                font-size: 1.1rem !important;
-                border: none !important;
-                border-radius: 30px !important;
-                padding: 12px 30px !important;
-                transition: all 0.3s ease !important;
-                width: 100% !important;
-                margin-top: 15px !important;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3) !important;
-            }
-            div[data-testid="stFormSubmitButton"] > button:hover {
-                transform: translateY(-3px) !important;
-                box-shadow: 0 8px 25px rgba(236, 72, 153, 0.6) !important;
-                background: linear-gradient(90deg, #f472b6 0%, #a855f7 100%) !important;
-            }
-            div[data-testid="stFormSubmitButton"] p {
-                font-size: 1.2rem;
-            }
-            
-            /* Keyframes */
-            @keyframes fadeInDown {
-                from { opacity: 0; transform: translateY(-20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes fadeInUp {
-                from { opacity: 0; transform: translateY(20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            
-            /* Hide Streamlit components */
+
             #MainMenu {visibility: hidden;}
-            footer {visibility: hidden;}
-            header {visibility: hidden;}
+            footer     {visibility: hidden;}
+            header     {visibility: hidden;}
         </style>
     """, unsafe_allow_html=True)
-    
-    # Title Section
-    st.markdown("<h1 class='title-text'>LazyPlanner</h1>", unsafe_allow_html=True)
-    st.markdown("<p class='tagline'>Turning <em>'Where to go?'</em> into <em>'Let's go!'</em> 🌍✨</p>", unsafe_allow_html=True)
-    
+
+    # ── Hero ─────────────────────────────────────────────────────
+    st.markdown("""
+        <div class='hero-wrap'>
+            <div class='hero-badge'>✈️ &nbsp;Powered by 4 Specialized AI Agents</div>
+            <div class='hero-title'>Explore More.<br><span>Stress Less.</span></div>
+            <p class='hero-sub'>Tell us where you're going — our agents handle the rest.</p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    # ── Agent pipeline ────────────────────────────────────────────
+    c1, arr1, c2, arr2, c3, arr3, c4 = st.columns([4, 1, 4, 1, 4, 1, 4])
+    with c1:
+        st.markdown("""<div class='agent-card'><div class='agent-num'>1</div>
+            <div class='agent-icon'>🕵️</div>
+            <div class='agent-name'>Destination Expert</div>
+            <div class='agent-desc'>Researches the best attractions based on your interests</div>
+        </div>""", unsafe_allow_html=True)
+    with arr1:
+        st.markdown("<div class='pipe-arrow'>→</div>", unsafe_allow_html=True)
+    with c2:
+        st.markdown("""<div class='agent-card'><div class='agent-num'>2</div>
+            <div class='agent-icon'>💰</div>
+            <div class='agent-name'>Budget Analyst</div>
+            <div class='agent-desc'>Estimates realistic daily costs for food, transport & activities</div>
+        </div>""", unsafe_allow_html=True)
+    with arr2:
+        st.markdown("<div class='pipe-arrow'>→</div>", unsafe_allow_html=True)
+    with c3:
+        st.markdown("""<div class='agent-card'><div class='agent-num'>3</div>
+            <div class='agent-icon'>🗺️</div>
+            <div class='agent-name'>Logistics Manager</div>
+            <div class='agent-desc'>Sequences attractions into efficient day-by-day routes</div>
+        </div>""", unsafe_allow_html=True)
+    with arr3:
+        st.markdown("<div class='pipe-arrow'>→</div>", unsafe_allow_html=True)
+    with c4:
+        st.markdown("""<div class='agent-card'><div class='agent-num'>4</div>
+            <div class='agent-icon'>✍️</div>
+            <div class='agent-name'>Travel Writer</div>
+            <div class='agent-desc'>Crafts an immersive, beautifully written final travel guide</div>
+        </div>""", unsafe_allow_html=True)
+
+    st.markdown("<div style='margin-top:44px'></div>", unsafe_allow_html=True)
+
     if not os.getenv("GOOGLE_API_KEY"):
-        st.error("❌ Error: GOOGLE_API_KEY environment variable is missing. Please check your .env file.")
+        st.error("❌ GOOGLE_API_KEY is missing — check your .env file.")
         return
 
-    # Use layout columns to center the form
+    # ── Form ──────────────────────────────────────────────────────
     _, col_form, _ = st.columns([1, 2, 1])
-    
     with col_form:
         with st.form("travel_form"):
-            st.markdown("<h3 style='text-align: center; color: white; font-weight: 300; margin-bottom: 20px;'>Plan Your Next Adventure</h3>", unsafe_allow_html=True)
+            st.markdown("<h3 style='text-align:center;color:#22d3ee;font-family:Sora,sans-serif;font-size:1.3rem;margin-bottom:24px;'>Where are you headed?</h3>", unsafe_allow_html=True)
             col1, col2 = st.columns(2)
             with col1:
-                dest = st.text_input("🌍 Destination", placeholder="e.g. Kyoto, Japan", value="Kyoto, Japan")
-                days = st.text_input("⏳ Duration in Days", placeholder="e.g. 5", value="5")
+                dest = st.text_input("📍 Destination", placeholder="e.g. Kyoto, Japan", value="Kyoto, Japan")
+                days = st.text_input("📅 Duration (days)", placeholder="e.g. 5", value="5")
             with col2:
-                budget = st.text_input("💰 Budget", placeholder="e.g. Medium, Luxury", value="Medium")
-                interests = st.text_input("❤️ Key Interests", placeholder="e.g. Culture and Food", value="Culture and Food")
-                
-            submitted = st.form_submit_button("Generate Itinerary 🚀")
+                budget = st.text_input("💳 Budget", placeholder="e.g. Medium, Luxury", value="Medium")
+                interests = st.text_input("🎯 Interests", placeholder="e.g. Culture and Food", value="Culture and Food")
+            submitted = st.form_submit_button("Generate My Itinerary →")
 
+    # ── Result ────────────────────────────────────────────────────
     if submitted:
         app = build_multi_agent_system()
         initial_state = {
@@ -250,24 +322,21 @@ def main():
             "attraction_ideas": "",
             "cost_analysis": "",
             "draft_itinerary": "",
-            "final_itinerary": ""
+            "final_itinerary": "",
         }
-        
+
         _, col_result, _ = st.columns([1, 3, 1])
         with col_result:
-            with st.status("🔮 Orchestrating Travel Agents...", expanded=True) as status:
+            with st.status("✈️ Agents are planning your trip…", expanded=True) as status:
                 try:
                     final_state = app.invoke(initial_state)
-                    status.update(label="✨ Itinerary Generated Successfully! ✨", state="complete", expanded=False)
-                    
-                    st.divider()
-                    st.markdown(f"<h2 style='text-align: center; background: linear-gradient(to right, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 30px;'>Your Personalized Itinerary for {dest}</h2>", unsafe_allow_html=True)
+                    status.update(label="🎉 Your itinerary is ready!", state="complete", expanded=False)
+                    st.markdown(f"<div class='result-title'>Your {days}-Day Trip to {dest}</div>", unsafe_allow_html=True)
                     st.markdown(final_state["final_itinerary"])
                     st.balloons()
-                    
                 except Exception as e:
-                    status.update(label="Pipeline Failed", state="error", expanded=False)
-                    st.error(f"❌ Pipeline crashed: {e}")
+                    status.update(label="Something went wrong", state="error", expanded=False)
+                    st.error(f"❌ Pipeline error: {e}")
 
 if __name__ == "__main__":
     main()
