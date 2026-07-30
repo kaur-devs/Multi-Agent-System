@@ -1,4 +1,4 @@
-# LazyPlanner 🌍
+# LazyPlanner 
 
 > Turning *"Where to go?"* into *"Let's go!"* — powered by a pipeline of 4 specialized AI agents.
 
