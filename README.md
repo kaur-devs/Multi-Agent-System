@@ -14,10 +14,10 @@ Your Input → [Agent 1] → [Agent 2] → [Agent 3] → [Agent 4] → Itinerary
 
 | Agent | Role | Output |
 |---|---|---|
-| 🕵️ Destination Expert | Researches top attractions based on your interests | List of recommended places |
-| 💰 Budget Analyst | Estimates realistic daily costs for food, transport, activities | Cost breakdown |
-| 🗺️ Logistics Manager | Sequences attractions into an efficient day-by-day schedule | Draft itinerary |
-| ✍️ Travel Writer | Rewrites everything as an engaging, polished travel guide | Final markdown output |
+| Destination Expert | Researches top attractions based on your interests | List of recommended places |
+| Budget Analyst | Estimates realistic daily costs for food, transport, activities | Cost breakdown |
+| Logistics Manager | Sequences attractions into an efficient day-by-day schedule | Draft itinerary |
+| Travel Writer | Rewrites everything as an engaging, polished travel guide | Final markdown output |
 
 Each agent reads the previous agent's output from a **shared state** and adds its own layer — no agent has to do everything, so each one does its job well.
 
