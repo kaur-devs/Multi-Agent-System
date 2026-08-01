@@ -31,16 +31,7 @@ Each agent reads the previous agent's output from a **shared state** and adds it
 | Frontend | Streamlit |
 | API Key Management | python-dotenv |
 
-## Project Structure
 
-```
-Travel Planner/
-├── multi_agent_system.py   # All agents, graph, and Streamlit UI
-├── requirements.txt        # Dependencies
-├── .env                    # Your API key (never commit this)
-├── .env.example            # Safe template to share
-└── .gitignore
-```
 
 ## Setup & Run
 
